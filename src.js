@@ -48,11 +48,11 @@ async function loadAdmin(){
 }
 document.addEventListener('click',async e=>{
  const block=e.target.dataset.adminBlock;
- if(block){if(!isAdmin||!confirm('این کاربر مسدود شود؟'))return;const {error}=await supabase.from('user_blocks').insert({blocker_id:authUid,blocked_id:block});if(error)alert('مسدودسازی انجام نشد: '+error.message);else{alert('کاربر مسدود شد.');loadAdmin()}return}
+ if(block){if(!isAdmin||!confirm('این کاربر مسدود شود؟'))return;const {error}=await supabase.from('user_blocks').insert({blocker_id:authUid,blocked_id:block});if(error)alert('مسدودسازی انجام نشد: '+error.message);else{await supabase.from('admin_audit_logs').insert({admin_user_id:authUid,action:'block_user',target_type:'user',target_id:block});alert('کاربر مسدود شد.');loadAdmin()}return}
  const post=e.target.dataset.adminDeletePost;
- if(post){if(!isAdmin||!confirm('این پست برای همیشه حذف شود؟'))return;const {error}=await supabase.from('posts').delete().eq('id',post);if(error)alert('حذف پست انجام نشد: '+error.message);else loadAdmin();return}
+ if(post){if(!isAdmin||!confirm('این پست برای همیشه حذف شود؟'))return;const {error}=await supabase.from('posts').delete().eq('id',post);if(error)alert('حذف پست انجام نشد: '+error.message);else{await supabase.from('admin_audit_logs').insert({admin_user_id:authUid,action:'delete_post',target_type:'post',target_id:post});loadAdmin()}return}
  const report=e.target.dataset.reportStatus;
- if(report){if(!isAdmin)return;const {error}=await supabase.from('reports').update({status:e.target.dataset.status}).eq('id',report);if(error)alert('تغییر وضعیت گزارش ناموفق بود: '+error.message);else loadAdmin()}
+ if(report){if(!isAdmin)return;const {error}=await supabase.from('reports').update({status:e.target.dataset.status}).eq('id',report);if(error)alert('تغییر وضعیت گزارش ناموفق بود: '+error.message);else{await supabase.from('admin_audit_logs').insert({admin_user_id:authUid,action:'update_report',target_type:'report',target_id:report,details:{status:e.target.dataset.status}});loadAdmin()}}
 });
 
 function postsHtml(list){return list.map(p=>'<article class="card"><div class="row"><b>@'+esc(p.user)+'</b>'+(p.user===me?'<button class="danger" data-deletepost="'+p.id+'">حذف پست</button>':'')+'</div>'+(p.type==='image'?'<img class="post-media" src="'+p.data+'" alt="تصویر پست">':'<video class="post-media" src="'+p.data+'" controls playsinline></video>')+'<p>'+esc(p.caption)+'</p><button data-savepost="'+p.id+'">'+((db.saved[me]||[]).includes(p.id)?'★ ذخیره‌شده':'☆ ذخیره')+'</button> <button data-like="'+p.id+'">♥ '+p.likes.length+'</button> <span class="muted">'+(p.likes.includes(me)?'پسندیده‌اید':'پسندیدن')+'</span><div>'+p.comments.map(c=>'<div class="comment">@'+esc(c.user)+' · '+esc(c.text)+'</div>').join('')+'</div><div class="row"><input data-comment="'+p.id+'" placeholder="نظر شما"><button data-addcomment="'+p.id+'">ثبت نظر</button></div></article>').join('')||'<div class="empty">هنوز پستی منتشر نشده است.</div>'}
