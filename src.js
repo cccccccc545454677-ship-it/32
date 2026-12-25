@@ -1,4 +1,3 @@
-import { defineConfig } from 'vite';
 const KEY='thirtytwo_demo_v1';
 const $=id=>document.getElementById(id);
 let db=JSON.parse(localStorage.getItem(KEY)||'{"users":{},"posts":[],"messages":[]}'), me=null, tab='home';
