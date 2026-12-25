@@ -50,10 +50,12 @@ if(tab==='messages'){
 
 async function loadAdmin(){
  if(!isAdmin||!authUid)return;
- const [uc,pc,rc,users,posts,reports,audits,blocks]=await Promise.all([
+ const [uc,pc,rc,openRc,bc,users,posts,reports,audits,blocks]=await Promise.all([
   supabase.from('profiles').select('*',{count:'exact',head:true}),
   supabase.from('posts').select('*',{count:'exact',head:true}),
   supabase.from('reports').select('*',{count:'exact',head:true}),
+  supabase.from('reports').select('*',{count:'exact',head:true}).in('status',['open','reviewing']),
+  supabase.from('user_blocks').select('*',{count:'exact',head:true}),
   supabase.from('profiles').select('id,username,display_name,created_at').order('created_at',{ascending:false}).limit(50),
   supabase.from('posts').select('id,user_id,caption,media_type,created_at').order('created_at',{ascending:false}).limit(50),
   supabase.from('reports').select('id,target_type,target_id,reason,status,created_at').order('created_at',{ascending:false}).limit(50),
@@ -61,7 +63,7 @@ async function loadAdmin(){
   supabase.from('user_blocks').select('id,blocker_id,blocked_id,created_at').eq('blocker_id',authUid).order('created_at',{ascending:false}).limit(100)
  ]);
  if(uc.error||pc.error||rc.error){$('adminStats').innerHTML='<p class="muted">خطا در دریافت آمار.</p>';return}
- $('adminStats').innerHTML='<div class="card">کاربران<strong>'+uc.count+'</strong></div><div class="card">پست‌ها<strong>'+pc.count+'</strong></div><div class="card">گزارش‌ها<strong>'+rc.count+'</strong></div>';
+ $('adminStats').innerHTML='<div class="admin-stat-card stat-users"><span class="admin-stat-icon">♙</span><div><small>کل کاربران</small><strong>'+ (uc.count??0) +'</strong><em>حساب‌های ثبت‌شده</em></div></div><div class="admin-stat-card stat-posts"><span class="admin-stat-icon">▧</span><div><small>کل پست‌ها</small><strong>'+ (pc.count??0) +'</strong><em>محتوای منتشرشده</em></div></div><div class="admin-stat-card stat-reports"><span class="admin-stat-icon">⚑</span><div><small>کل گزارش‌ها</small><strong>'+ (rc.count??0) +'</strong><em>گزارش‌های ثبت‌شده</em></div></div><div class="admin-stat-card stat-open"><span class="admin-stat-icon">◷</span><div><small>نیازمند رسیدگی</small><strong>'+ (openRc.count??0) +'</strong><em>باز یا در حال بررسی</em></div></div><div class="admin-stat-card stat-blocks"><span class="admin-stat-icon">⊘</span><div><small>مسدودسازی‌ها</small><strong>'+ (bc.count??0) +'</strong><em>ثبت‌شده در سامانه</em></div></div>';
  $('adminUsers').innerHTML=users.error?'<p>خطا در دریافت کاربران</p>':(users.data||[]).map(u=>'<div class="comment"><b>@'+esc(u.username)+'</b> · '+esc(u.display_name||'')+'<small>'+esc(new Date(u.created_at).toLocaleString('fa-IR'))+'</small>'+(u.id===authUid?' <span class="muted">مدیر اصلی</span>':' <button data-admin-block="'+u.id+'">مسدودکردن</button> <button class="danger" data-admin-delete-user="'+u.id+'">حذف حساب</button>')+'</div>').join('')||'هنوز کاربری ثبت نشده است.';
  $('adminPosts').innerHTML=posts.error?'<p>خطا در دریافت پست‌ها</p>':(posts.data||[]).map(p=>'<div class="comment"><b>پست '+esc(p.media_type)+'</b> · '+esc(p.caption||'بدون توضیح')+'<small>'+esc(p.id)+'</small><button class="danger" data-admin-delete-post="'+p.id+'">حذف پست</button></div>').join('')||'هنوز پستی ثبت نشده است.';
  $('adminReports').innerHTML=reports.error?'<p>خطا در دریافت گزارش‌ها</p>':(reports.data||[]).map(r=>'<div class="comment"><b>'+esc(r.target_type)+' · '+esc(r.status)+'</b><p>'+esc(r.reason||'بدون توضیح')+'</p><small>شناسه هدف: '+esc(r.target_id)+'</small><div class="row"><button data-report-status="'+r.id+'" data-status="reviewing">درحال بررسی</button><button data-report-status="'+r.id+'" data-status="resolved">رسیدگی شد</button><button data-report-status="'+r.id+'" data-status="dismissed">رد گزارش</button></div></div>').join('')||'گزارشی وجود ندارد.';
