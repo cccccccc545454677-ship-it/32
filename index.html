@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101010"><title>۳۲</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <main id="app">
+    <section id="auth" class="screen">
+      <div class="brand">۳۲</div><h1>به ۳۲ خوش آمدید</h1><p>نام کاربری و رمز فقط عددی هستند.</p>
+      <form id="authForm"><input id="username" inputmode="numeric" pattern="[0-9]+" placeholder="نام کاربری عددی" required><input id="password" inputmode="numeric" pattern="[0-9]+" placeholder="رمز عددی" type="password" required><button>ورود / ساخت حساب</button></form>
+      <small>با واردکردن نام کاربری تازه، حساب آزمایشی ساخته می‌شود.</small>
+    </section>
+    <section id="main" class="hidden">
+      <header><b class="brand small">۳۲</b><span id="welcome"></span><button id="deleteAccount" class="danger">حذف حساب و خروج</button></header>
+      <nav class="tabs"><button data-tab="home">خانه</button><button data-tab="search">جست‌وجو</button><button data-tab="create">＋ پست</button><button data-tab="messages">پیام‌ها</button><button data-tab="profile">پروفایل</button></nav>
+      <section id="view"></section>
+    </section>
+  </main><script type="module" src="/src.js"></script>
+</body></html>
