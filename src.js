@@ -12,7 +12,7 @@ $('authForm').addEventListener('submit',async e=>{e.preventDefault();const u=$('
 supabase.auth.getSession().then(async({data})=>{if(data.session){const {data:profile}=await supabase.from('profiles').select('username,display_name,bio').eq('id',data.session.user.id).maybeSingle();if(profile){me=profile.username;await verifyAdmin(data.session.user.id);db.users[me]=db.users[me]||{name:profile.display_name||('کاربر '+me),bio:profile.bio||'',following:[]};enter(me)}}});
 document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{if(b.dataset.tab==='admin'&&!isAdmin)return;tab=b.dataset.tab;render()});
 $('deleteAccount').onclick=()=>{if(!confirm('حساب شما و پست‌ها و اطلاعات وابسته برای همیشه حذف شوند؟'))return;if(!confirm('این کار برگشت‌پذیر نیست. حذف نهایی را تأیید می‌کنید؟'))return;delete db.users[me];db.posts=db.posts.filter(p=>p.user!==me);db.messages=db.messages.filter(m=>m.from!==me&&m.to!==me);Object.values(db.users).forEach(u=>u.following=u.following.filter(x=>x!==me));save();me=null;$('main').classList.add('hidden');$('auth').classList.remove('hidden');$('authForm').reset()};
-function render(){const v=$('view');v.className='content';if(tab==='admin'){v.innerHTML='<h2>پنل مدیریت ۳۲</h2><div id="adminStats" class="grid"></div><div class="card"><h3>کاربران</h3><div id="adminUsers">در حال دریافت...</div></div><div class="card"><h3>پست‌ها</h3><div id="adminPosts">در حال دریافت...</div></div><div class="card"><h3>گزارش‌ها</h3><div id="adminReports">در حال دریافت...</div></div><div class="card"><h3>سابقه فعالیت مدیر</h3><div id="adminAudits">در حال دریافت...</div></div>';loadAdmin()}
+function render(){const v=$('view');v.className='content';if(tab==='admin'){v.innerHTML='<h2>پنل مدیریت ۳۲</h2><div id="adminStats" class="grid"></div><div class="card"><h3>کاربران</h3><div id="adminUsers">در حال دریافت...</div></div><div class="card"><h3>پست‌ها</h3><div id="adminPosts">در حال دریافت...</div></div><div class="card"><h3>گزارش‌ها</h3><div id="adminReports">در حال دریافت...</div></div><div class="card"><h3>کاربران مسدودشده</h3><div id="adminBlocks">در حال دریافت...</div></div><div class="card"><h3>سابقه فعالیت مدیر</h3><div id="adminAudits">در حال دریافت...</div></div>';loadAdmin()}
 if(tab==='home')v.innerHTML='<h2>خانه · استوری‌ها</h2><div class="row">'+Object.keys(db.users).map(u=>'<div class="card">◉<br>@'+esc(u)+'</div>').join('')+'</div><div class="row"><button id="allFeed">همه پست‌ها</button><button id="followingFeed">دنبال‌شوندگان</button></div><div id="feedPosts">'+postsHtml(db.posts)+'</div>';
 if(tab==='saved')v.innerHTML='<h2>پست‌های ذخیره‌شده</h2>'+postsHtml(db.posts.filter(p=>(db.saved[me]||[]).includes(p.id)));
 if(tab==='create')v.innerHTML='<h2>انتشار پست</h2><div class="card"><input id="media" type="file" accept="image/*,video/*"><textarea id="caption" placeholder="برای پست خود توضیح بنویسید"></textarea><button id="publish">انتشار</button><p class="muted">در این نسخه آزمایشی، فایل در همین دستگاه نگهداری می‌شود.</p></div>';
@@ -29,26 +29,33 @@ if(tab==='messages')$('send').onclick=()=>{let to=$('to').value.trim(),body=$('m
 
 async function loadAdmin(){
  if(!isAdmin||!authUid)return;
- const [uc,pc,rc,users,posts,reports,audits]=await Promise.all([
+ const [uc,pc,rc,users,posts,reports,audits,blocks]=await Promise.all([
   supabase.from('profiles').select('*',{count:'exact',head:true}),
   supabase.from('posts').select('*',{count:'exact',head:true}),
   supabase.from('reports').select('*',{count:'exact',head:true}),
   supabase.from('profiles').select('id,username,display_name,created_at').order('created_at',{ascending:false}).limit(50),
   supabase.from('posts').select('id,user_id,caption,media_type,created_at').order('created_at',{ascending:false}).limit(50),
   supabase.from('reports').select('id,target_type,target_id,reason,status,created_at').order('created_at',{ascending:false}).limit(50),
-  supabase.from('admin_audit_logs').select('id,action,target_type,target_id,details,created_at').order('created_at',{ascending:false}).limit(50)
+  supabase.from('admin_audit_logs').select('id,action,target_type,target_id,details,created_at').order('created_at',{ascending:false}).limit(50),
+  supabase.from('user_blocks').select('id,blocker_id,blocked_id,created_at').eq('blocker_id',authUid).order('created_at',{ascending:false}).limit(100)
  ]);
  if(uc.error||pc.error||rc.error){$('adminStats').innerHTML='<p class="muted">خطا در دریافت آمار.</p>';return}
  $('adminStats').innerHTML='<div class="card">کاربران<strong>'+uc.count+'</strong></div><div class="card">پست‌ها<strong>'+pc.count+'</strong></div><div class="card">گزارش‌ها<strong>'+rc.count+'</strong></div>';
- $('adminUsers').innerHTML=users.error?'<p>خطا در دریافت کاربران</p>':(users.data||[]).map(u=>'<div class="comment"><b>@'+esc(u.username)+'</b> · '+esc(u.display_name||'')+'<small>'+esc(new Date(u.created_at).toLocaleString('fa-IR'))+'</small>'+(u.id===authUid?' <span class="muted">مدیر اصلی</span>':' <button data-admin-block="'+u.id+'">مسدودکردن</button>')+'</div>').join('')||'هنوز کاربری ثبت نشده است.';
+ $('adminUsers').innerHTML=users.error?'<p>خطا در دریافت کاربران</p>':(users.data||[]).map(u=>'<div class="comment"><b>@'+esc(u.username)+'</b> · '+esc(u.display_name||'')+'<small>'+esc(new Date(u.created_at).toLocaleString('fa-IR'))+'</small>'+(u.id===authUid?' <span class="muted">مدیر اصلی</span>':' <button data-admin-block="'+u.id+'">مسدودکردن</button> <button class="danger" data-admin-delete-user="'+u.id+'">حذف حساب</button>')+'</div>').join('')||'هنوز کاربری ثبت نشده است.';
  $('adminPosts').innerHTML=posts.error?'<p>خطا در دریافت پست‌ها</p>':(posts.data||[]).map(p=>'<div class="comment"><b>پست '+esc(p.media_type)+'</b> · '+esc(p.caption||'بدون توضیح')+'<small>'+esc(p.id)+'</small><button class="danger" data-admin-delete-post="'+p.id+'">حذف پست</button></div>').join('')||'هنوز پستی ثبت نشده است.';
  $('adminReports').innerHTML=reports.error?'<p>خطا در دریافت گزارش‌ها</p>':(reports.data||[]).map(r=>'<div class="comment"><b>'+esc(r.target_type)+' · '+esc(r.status)+'</b><p>'+esc(r.reason||'بدون توضیح')+'</p><small>شناسه هدف: '+esc(r.target_id)+'</small><div class="row"><button data-report-status="'+r.id+'" data-status="reviewing">درحال بررسی</button><button data-report-status="'+r.id+'" data-status="resolved">رسیدگی شد</button><button data-report-status="'+r.id+'" data-status="dismissed">رد گزارش</button></div></div>').join('')||'گزارشی وجود ندارد.';
+ const blockBox=document.getElementById('adminBlocks');
+ if(blockBox)blockBox.innerHTML=blocks.error?'<p>خطا در دریافت فهرست مسدودها</p>':(blocks.data||[]).map(b=>'<div class="comment">شناسه کاربر: '+esc(b.blocked_id)+'<button data-admin-unblock="'+b.blocked_id+'">رفع مسدودی</button></div>').join('')||'کاربری مسدود نشده است.';
  const auditBox=document.getElementById('adminAudits');
  if(auditBox)auditBox.innerHTML=audits.error?'<p>خطا در دریافت سابقه مدیریت</p>':(audits.data||[]).map(a=>'<div class="comment"><b>'+esc(a.action)+'</b><small>'+esc(a.target_type||'')+' · '+esc(a.target_id||'')+' · '+esc(new Date(a.created_at).toLocaleString('fa-IR'))+'</small></div>').join('')||'هنوز عملیاتی ثبت نشده است.';
 }
 document.addEventListener('click',async e=>{
  const block=e.target.dataset.adminBlock;
  if(block){if(!isAdmin||!confirm('این کاربر مسدود شود؟'))return;const {error}=await supabase.from('user_blocks').insert({blocker_id:authUid,blocked_id:block});if(error)alert('مسدودسازی انجام نشد: '+error.message);else{await supabase.from('admin_audit_logs').insert({admin_user_id:authUid,action:'block_user',target_type:'user',target_id:block});alert('کاربر مسدود شد.');loadAdmin()}return}
+ const unblock=e.target.dataset.adminUnblock;
+ if(unblock){if(!isAdmin||!confirm('مسدودیت این کاربر برداشته شود؟'))return;const {error}=await supabase.from('user_blocks').delete().eq('blocker_id',authUid).eq('blocked_id',unblock);if(error)alert('رفع مسدودی انجام نشد: '+error.message);else{await supabase.from('admin_audit_logs').insert({admin_user_id:authUid,action:'unblock_user',target_type:'user',target_id:unblock});loadAdmin()}return}
+ const deleteUser=e.target.dataset.adminDeleteUser;
+ if(deleteUser){if(!isAdmin||!confirm('حساب این کاربر و اطلاعات وابسته برای همیشه حذف شود؟'))return;const {data,error}=await supabase.functions.invoke('admin-delete-user',{body:{user_id:deleteUser}});if(error||!data?.success){alert('حذف حساب ناموفق بود: '+(error?.message||data?.error||'خطای نامشخص'));return}alert('حساب کاربر حذف شد.');loadAdmin();return}
  const post=e.target.dataset.adminDeletePost;
  if(post){if(!isAdmin||!confirm('این پست برای همیشه حذف شود؟'))return;const {error}=await supabase.from('posts').delete().eq('id',post);if(error)alert('حذف پست انجام نشد: '+error.message);else{await supabase.from('admin_audit_logs').insert({admin_user_id:authUid,action:'delete_post',target_type:'post',target_id:post});loadAdmin()}return}
  const report=e.target.dataset.reportStatus;
