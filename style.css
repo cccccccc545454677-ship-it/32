@@ -210,3 +210,30 @@ article.card .row button{flex:0 0 auto}
  .profile-stats>div{padding:11px 3px}
  .profile-stats strong{font-size:20px}
 }
+
+
+/* Member search page */
+.search-hero{padding:21px 19px;margin-bottom:16px;border:1px solid #625a9b88;border-radius:22px;background:radial-gradient(circle at 90% 5%,#5a4a9b66,transparent 42%),linear-gradient(125deg,#20233f,#153b45);overflow:hidden}
+.search-hero h2{margin:7px 0 5px;font-size:21px}
+.search-hero p{margin:0;color:#bdc8dc;font-size:12px;line-height:1.8}
+.search-box{position:relative;display:flex;align-items:center;gap:8px;padding:0 13px;border:1px solid #47536d;border-radius:16px;background:#111b2c;box-shadow:0 8px 22px #0003}
+.search-symbol{font-size:27px;color:#a99aff;line-height:1}
+.search-box input{flex:1;min-width:0;border:0!important;background:transparent!important;box-shadow:none!important;margin:0!important;padding:15px 0!important;color:#fff}
+.search-box button{display:none;border:0;background:#303a51;color:#fff;border-radius:50%;width:27px;height:27px;font-size:19px;line-height:1}
+.search-hint{font-size:11px;color:var(--muted);margin:8px 4px 20px}
+.search-results-head{display:flex;align-items:center;justify-content:space-between;margin:0 3px 10px}
+.search-results-head h3{margin:0;font-size:15px}
+.search-results-head span{font-size:11px;color:var(--muted)}
+.search-results{display:grid;gap:9px}
+.search-user{display:flex;align-items:center;gap:11px;padding:11px;border:1px solid #303b55;border-radius:16px;background:linear-gradient(110deg,#192238,#141e30)}
+.search-user-avatar{width:45px;height:45px;flex:0 0 45px;border-radius:15px;display:grid;place-items:center;font-weight:900;color:#111a2b;background:linear-gradient(140deg,#c1b4ff,#48dfd0)}
+.search-user-info{display:flex;flex:1;min-width:0;flex-direction:column;gap:3px}
+.search-user-info b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.search-user-info small{font-size:10px;color:var(--muted)}
+.search-follow{border:1px solid #7669bd!important;background:linear-gradient(110deg,#7564c9,#477f9b)!important;color:white!important;border-radius:11px!important;padding:9px 11px!important;font-size:10px!important;white-space:nowrap}
+.search-follow.is-following{background:#26334a!important;border-color:#485773!important;color:#cbd5e7!important}
+.search-empty{min-height:145px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border:1px dashed #46516b;border-radius:18px;background:#151e30;color:#dfe4f2}
+.search-empty>span{font-size:26px;color:#b5a8ff}
+.search-empty b{font-size:13px}
+.search-empty small{font-size:11px;color:var(--muted)}
+@media(max-width:480px){.search-user{gap:9px;padding:9px}.search-user-avatar{width:41px;height:41px;flex-basis:41px}.search-follow{padding:8px 9px!important}}
