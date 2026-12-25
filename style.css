@@ -52,3 +52,35 @@ a{color:#c7c0ff}
  .post-media{max-height:440px}
 }
 @media(min-width:900px){#main{padding-bottom:30px}.content{padding-left:22px;padding-right:22px}}
+
+
+/* Extra visual polish */
+::selection{background:#7668ed;color:white}
+button:focus-visible{outline:3px solid #b6adff;outline-offset:3px}
+#view>h2{display:flex;align-items:center;gap:10px}
+#view>h2:before{content:"";display:inline-block;width:5px;height:25px;border-radius:8px;background:linear-gradient(var(--accent),var(--accent2))}
+#view>.row:first-of-type{overflow-x:auto;flex-wrap:nowrap;padding:5px 2px 12px;scrollbar-width:thin}
+#view>.row:first-of-type>.card{flex:0 0 82px;min-height:94px;margin:4px 0;text-align:center;border-radius:18px;background:linear-gradient(145deg,#28234b,#172c39);border:1px solid #5b5290;padding:12px 6px;font-size:12px;overflow-wrap:anywhere}
+article.card{position:relative;overflow:hidden;padding:16px}
+article.card>b{display:inline-flex;align-items:center;gap:8px;color:#e5e3ff;font-size:14px}
+article.card>b:before{content:"۳۲";display:grid;place-items:center;width:34px;height:34px;border-radius:50%;font-size:11px;font-weight:900;color:#111629;background:linear-gradient(135deg,#b3aaff,#51e2d3);box-shadow:0 0 0 3px #8b7cff22}
+article.card>p{overflow-wrap:anywhere}
+article.card>button{min-width:76px;margin:5px 0}
+article.card .row{margin-top:10px;align-items:stretch}
+article.card .row input{margin:0;min-width:0}
+article.card .row button{flex:0 0 auto}
+#view> .card h3{font-size:23px;margin:5px 0;color:#e7e4ff}
+#view> .card p{color:#c2c9dc}
+#view> .card p:nth-of-type(2){padding:12px 10px;background:#0d1321;border:1px solid #283047;border-radius:13px;font-size:13px}
+#view> .card input[type=file]{padding:12px;border-style:dashed;background:#101729}
+#publish,#saveProfile,#send{width:100%;margin-top:9px;padding:14px}
+#results .card{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+#results .card button{padding:9px 13px}
+#thread{margin:14px 0;max-height:42vh;overflow:auto;background:#0c1220;border:1px solid var(--line);border-radius:16px;padding:10px}
+#thread .comment{border:0;border-radius:12px;background:#1a2031;margin:7px 0;padding:10px}
+#thread .comment:nth-child(even){background:#242044}
+#thread .comment small{display:block;font-size:10px;margin-top:3px}
+#view .grid img{border:1px solid #333b53;transition:transform .2s,filter .2s}
+#view .grid img:hover{transform:scale(.98);filter:brightness(1.12)}
+#view>.empty{border:1px dashed #3b4561;border-radius:20px;background:#121827}
+@media(min-width:650px){article.card{padding:20px}#view>.row:first-of-type>.card{flex-basis:100px}}
