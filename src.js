@@ -26,13 +26,16 @@ if(tab==='profile'){$('saveProfile').onclick=()=>{db.users[me].name=$('displayNa
 if(tab==='search'){
  const input=$('q'),results=$('results'),count=$('searchCount'),clear=$('clearSearch');
  const renderSearch=()=>{let q=input.value.trim().toLocaleLowerCase();clear.style.display=q?'block':'none';
- let matches=Object.entries(db.users).filter(([id,u])=>id!==me&&(id.includes(q)||String(u.name||'').toLocaleLowerCase().includes(q))).slice(0,60);
+ const all=Object.entries(db.users).filter(([id])=>id!==me);
+ const score=([id,u])=>db.posts.filter(p=>p.user===id).length*3+Object.values(db.users).filter(x=>(x.following||[]).includes(id)).length;
+ let matches=(q?all.filter(([id,u])=>id.includes(q)||String(u.name||'').toLocaleLowerCase().includes(q)):all.sort((a,b)=>score(b)-score(a))).slice(0,60);
  count.textContent=matches.length+' عضو';
- if(!q){results.innerHTML='<div class="search-empty"><span>✦</span><b>جست‌وجوی اعضا</b><small>نام یا شناسه عددی را وارد کن.</small></div>';return}
+ if(!q&&matches.length===0){results.innerHTML='<div class="search-empty"><span>✦</span><b>هنوز عضوی برای پیشنهاد وجود ندارد</b><small>وقتی اعضای بیشتری وارد ۳۲ شوند، اینجا نمایش داده می‌شوند.</small></div>';return}
+ if(!q){results.innerHTML='<div class="search-suggestion-title">پیشنهادهای آشنایی <small>اعضای فعال جامعه</small></div>'+matches.slice(0,8).map(([id,u])=>{let posts=db.posts.filter(p=>p.user===id).length,followers=Object.values(db.users).filter(x=>(x.following||[]).includes(id)).length;return '<article class="search-user search-user-pro"><div class="search-user-avatar">'+esc(id.slice(-2))+'</div><div class="search-user-info"><b>'+esc(u.name||('کاربر '+id))+'</b><small>@'+esc(id)+'</small><span class="search-user-meta">'+posts+' پست · '+followers+' دنبال‌کننده</span></div><button class="search-follow '+((u.following||[]).includes(me)?'is-following':'')+'" data-follow="'+esc(id)+'">'+((u.following||[]).includes(me)?'دنبال می‌کنید':'دنبال‌کردن')+'</button></article>'}).join('')||'<div class="search-empty"><b>عضوی پیدا نشد</b></div>';bindFollow();return}
  if(!matches.length){results.innerHTML='<div class="search-empty"><span>⌕</span><b>نتیجه‌ای پیدا نشد</b><small>املای نام یا شناسه را بررسی کن.</small></div>';return}
- results.innerHTML=matches.map(([id,u])=>'<article class="search-user"><div class="search-user-avatar">'+esc(id.slice(-2))+'</div><div class="search-user-info"><b>'+esc(u.name||('کاربر '+id))+'</b><small>@'+esc(id)+'</small></div><button class="search-follow '+((u.following||[]).includes(me)?'is-following':'')+'" data-follow="'+esc(id)+'">'+((u.following||[]).includes(me)?'دنبال می‌کنید':'دنبال‌کردن')+'</button></article>').join('');
- results.querySelectorAll('[data-follow]').forEach(b=>b.onclick=()=>{let target=b.dataset.follow;if(target===me)return;let a=db.users[target].following||(db.users[target].following=[]);a.includes(me)?db.users[target].following=a.filter(x=>x!==me):a.push(me);save();renderSearch()});
+ results.innerHTML=matches.map(([id,u])=>{let posts=db.posts.filter(p=>p.user===id).length;return '<article class="search-user search-user-pro"><div class="search-user-avatar">'+esc(id.slice(-2))+'</div><div class="search-user-info"><b>'+esc(u.name||('کاربر '+id))+'</b><small>@'+esc(id)+'</small><span class="search-user-meta">'+posts+' پست</span></div><button class="search-follow '+((u.following||[]).includes(me)?'is-following':'')+'" data-follow="'+esc(id)+'">'+((u.following||[]).includes(me)?'دنبال می‌کنید':'دنبال‌کردن')+'</button></article>'}).join('');bindFollow();
  };
+ const bindFollow=()=>results.querySelectorAll('[data-follow]').forEach(b=>b.onclick=()=>{let target=b.dataset.follow;if(target===me||!db.users[target])return;let a=db.users[target].following||(db.users[target].following=[]);a.includes(me)?db.users[target].following=a.filter(x=>x!==me):a.push(me);save();renderSearch()});
  input.oninput=renderSearch;clear.onclick=()=>{input.value='';renderSearch();input.focus()};renderSearch();
 }
 if(tab==='messages'){
