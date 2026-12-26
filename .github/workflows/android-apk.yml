@@ -49,9 +49,9 @@ jobs:
           fg=fg.resize((285,285),Image.Resampling.LANCZOS)
           canvas=Image.new("RGBA",(432,432),(0,0,0,0))
           canvas.alpha_composite(fg,((432-285)//2,(432-285)//2))
-          canvas.save("android/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png")
+          canvas.save("android/app/src/main/res/drawable-nodpi/launcher_32_foreground.png")
           open("android/app/src/main/res/drawable/ic_launcher_background.xml","w").write('<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><solid android:color="#050505"/></shape>')
-          open("android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml","w").write('<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/ic_launcher_background"/><foreground android:drawable="@drawable/ic_launcher_foreground"/></adaptive-icon>')
+          open("android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml","w").write('<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/ic_launcher_background"/><foreground android:drawable="@drawable/launcher_32_foreground"/></adaptive-icon>')
           open("android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml","w").write('<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/ic_launcher_background"/><foreground android:drawable="@drawable/ic_launcher_foreground"/></adaptive-icon>')
           # Explicitly point Android at the generated launcher icons (including round icon).
           manifest="android/app/src/main/AndroidManifest.xml"
