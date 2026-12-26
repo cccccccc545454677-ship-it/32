@@ -84,10 +84,24 @@ jobs:
           fi
           yes | "$SDKMANAGER" --licenses || true
           "$SDKMANAGER" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
-      - name: Build debug APK
-        run: cd android && chmod +x gradlew && ./gradlew assembleDebug --build-cache --parallel --daemon
+      - name: Generate signing key and build signed release APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          KEY_PASS="$(openssl rand -hex 24)"
+          keytool -genkeypair -v -keystore "$RUNNER_TEMP/32-release-key.jks" -storepass "$KEY_PASS" -keypass "$KEY_PASS" -alias "32-release" -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=32 App, OU=Mobile, O=32, L=NA, ST=NA, C=US"
+          cd android
+          chmod +x gradlew
+          ./gradlew assembleRelease --build-cache --parallel --daemon -Pandroid.injected.signing.store.file="$RUNNER_TEMP/32-release-key.jks" -Pandroid.injected.signing.store.password="$KEY_PASS" -Pandroid.injected.signing.key.alias="32-release" -Pandroid.injected.signing.key.password="$KEY_PASS"
+          mkdir -p "$RUNNER_TEMP/32-final"
+          cp app/build/outputs/apk/release/app-release.apk "$RUNNER_TEMP/32-final/32-final.apk"
+          cp "$RUNNER_TEMP/32-release-key.jks" "$RUNNER_TEMP/32-final/32-release-key.jks"
+          printf '%s' "$KEY_PASS" > "$RUNNER_TEMP/32-final/KEY-PASSWORD.txt"
       - uses: actions/upload-artifact@v4
         with:
-          name: 32-debug-apk
-          path: android/app/build/outputs/apk/debug/app-debug.apk
+          name: 32-final-release
+          path: |
+            ${{ runner.temp }}/32-final/32-final.apk
+            ${{ runner.temp }}/32-final/32-release-key.jks
+            ${{ runner.temp }}/32-final/KEY-PASSWORD.txt
           if-no-files-found: error
