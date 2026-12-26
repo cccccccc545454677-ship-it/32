@@ -438,3 +438,5 @@ body.light-theme .feed-toolbar{background:#f7f8fcee}
 /* Story external link sticker */
 .story-link-button{position:absolute;z-index:5;left:50%;bottom:22%;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;min-width:150px;max-width:82%;padding:12px 20px;border-radius:28px;background:#fff;color:#161616!important;text-decoration:none!important;font-weight:800;font-size:14px;box-shadow:0 5px 22px #0006;white-space:nowrap}
 .story-link-button:active{transform:translateX(-50%) scale(.97)}
+
+.profile-insights{padding:12px;margin:12px 0}.profile-insights h3{margin:0 0 8px}.profile-insights small{font-size:9px;color:#91a0b8}.search-posts-card{margin-top:14px;padding:12px}.search-post-results{display:grid;gap:10px;margin-top:9px}.search-post-results .post-card{margin:0}
