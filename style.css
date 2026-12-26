@@ -404,3 +404,11 @@ body.light-theme .tabs button{color:#33415b}
 body.light-theme .chat-thread,body.light-theme .community-feed{background:#f4f6fb}
 body.light-theme .chat-bubble,body.light-theme .community-message,body.light-theme .channel-post{background:#fff;color:#172033;border-color:#d6ddeb}
 body.light-theme .feed-toolbar{background:#f7f8fcee}
+
+/* Story row */
+.stories-strip{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;padding:10px 4px 14px;scrollbar-width:thin}
+.story-item{display:flex;flex:0 0 66px;flex-direction:column;align-items:center;gap:6px;min-width:66px;padding:0;border:0;background:transparent;color:var(--text,#f3f5ff);font-size:9px;text-align:center;cursor:pointer}
+.story-ring{display:grid;place-items:center;width:58px;height:58px;padding:3px;border-radius:50%;background:linear-gradient(135deg,#ffb347,#e84b8a,#765de8)}
+.story-avatar{display:grid;place-items:center;width:100%;height:100%;border:3px solid #121b2b;border-radius:50%;background:#29364d;color:#fff;font-size:19px;font-weight:800}
+.story-item>span:last-child{max-width:70px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.story-item[data-cloud-story]{border:0;background:transparent;color:inherit}
