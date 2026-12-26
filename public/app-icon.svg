@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
+<defs>
+ <linearGradient id="silver" x1="0" y1="0" x2="0.15" y2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".42" stop-color="#dce4ef"/><stop offset=".72" stop-color="#aeb8c7"/><stop offset="1" stop-color="#f8fbff"/></linearGradient>
+ <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff5a0"/><stop offset=".35" stop-color="#ffbf18"/><stop offset=".7" stop-color="#e58a00"/><stop offset="1" stop-color="#fff078"/></linearGradient>
+ <radialGradient id="bg" cx="48%" cy="34%" r="80%"><stop offset="0" stop-color="#161616"/><stop offset=".7" stop-color="#050505"/><stop offset="1" stop-color="#000"/></radialGradient>
+ <filter id="shadow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur in="SourceAlpha" stdDeviation="18"/><feOffset dy="14"/><feComponentTransfer><feFuncA type="linear" slope=".8"/></feComponentTransfer><feMerge><feMergeNode/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="11" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<rect x="28" y="28" width="968" height="968" rx="190" fill="url(#bg)" stroke="#252b36" stroke-width="14"/>
+<path d="M105 690 C250 855 540 835 810 615 C930 515 947 355 850 250 C765 160 640 174 535 230" fill="none" stroke="#7b4300" stroke-width="46" opacity=".8"/>
+<path d="M92 675 C250 842 555 820 820 592 C935 493 940 350 842 251" fill="none" stroke="url(#gold)" stroke-width="31" stroke-linecap="round" filter="url(#glow)"/>
+<path d="M160 570 C285 410 390 315 530 245 C655 180 790 184 865 270" fill="none" stroke="url(#gold)" stroke-width="12" stroke-linecap="round" opacity=".95"/>
+<text x="512" y="680" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="535" font-weight="900" letter-spacing="-45" fill="#6c4300" stroke="#f6ad08" stroke-width="22" paint-order="stroke fill" filter="url(#shadow)">32</text>
+<text x="512" y="658" text-anchor="middle" font-family="DejaVu Sans,Arial,sans-serif" font-size="535" font-weight="900" letter-spacing="-45" fill="url(#silver)" stroke="#f6b51a" stroke-width="8" paint-order="stroke fill">32</text>
+<path d="M110 775 C310 860 540 815 720 710" fill="none" stroke="#ffdb56" stroke-width="8" opacity=".95" filter="url(#glow)"/>
+</svg>
