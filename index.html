@@ -7,9 +7,9 @@
 <body>
   <main id="app">
     <section id="auth" class="screen">
-      <div class="brand">۳۲</div><h1>به ۳۲ خوش آمدید</h1><p>نام کاربری و رمز فقط عددی هستند.</p>
-      <form id="authForm"><input id="username" inputmode="numeric" pattern="[0-9]+" placeholder="نام کاربری عددی" required><input id="password" placeholder="رمز عبور" type="password" minlength="6" autocomplete="current-password" required><button>ورود / ساخت حساب</button></form>
-      <small>نام کاربری همه عددی است؛ رمز کاربران عادی عددی و رمز مدیر ۳۲ شامل حروف انگلیسی و عدد است.</small>
+      <div class="brand">۳۲</div><h1>به ۳۲ خوش آمدید</h1><p>نام کاربری عددی است؛ رمز عبور باید حداکثر ۳۰ نویسه باشد.</p>
+      <form id="authForm"><input id="username" inputmode="numeric" pattern="[0-9]+" placeholder="نام کاربری عددی" required><input id="password" placeholder="رمز عبور" type="password" minlength="6" maxlength="30" autocomplete="current-password" required><button>ورود / ساخت حساب</button></form>
+      <small>نام کاربری عددی است؛ رمز عبور کاربران باید شامل حرف انگلیسی و عدد و حداکثر ۳۰ نویسه باشد.</small>
     </section>
     <section id="main" class="hidden">
       <header><b class="brand small">۳۲</b><span id="welcome"></span><button id="deleteAccount" class="danger">حذف حساب و خروج</button></header>
