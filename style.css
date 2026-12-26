@@ -433,3 +433,8 @@ body.light-theme .feed-toolbar{background:#f7f8fcee}
 .reel-actions{display:grid;gap:12px;justify-items:center;color:#fff;font-size:10px;pointer-events:auto}.reel-actions button{border:0;border-radius:22px;padding:9px 11px;background:#1119;color:#fff;font-size:20px;box-shadow:none}.reel-actions button.liked{color:#ff547c}.reel-sound{position:absolute;z-index:2;top:14px;left:14px;width:40px;height:40px;border:1px solid #ffffff55;border-radius:50%;background:#0008;color:#fff;font-size:17px}
 .reels-empty{padding:35px 18px;text-align:center;border:1px dashed #53617b;border-radius:18px;color:var(--text,#fff)}.reels-empty p{font-size:11px;color:var(--muted,#9eacc2);line-height:1.8}
 @media(max-width:700px){.reels-feed{gap:10px;margin:8px -5px}.reel-card{height:calc(100svh - 235px);min-height:390px;border-radius:16px}}
+
+
+/* Story external link sticker */
+.story-link-button{position:absolute;z-index:5;left:50%;bottom:22%;transform:translateX(-50%);display:inline-flex;align-items:center;justify-content:center;min-width:150px;max-width:82%;padding:12px 20px;border-radius:28px;background:#fff;color:#161616!important;text-decoration:none!important;font-weight:800;font-size:14px;box-shadow:0 5px 22px #0006;white-space:nowrap}
+.story-link-button:active{transform:translateX(-50%) scale(.97)}
