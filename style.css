@@ -455,3 +455,6 @@ body.light-theme .feed-toolbar{background:#f7f8fcee}
 .group-members-panel .community-item>div{flex:1;min-width:110px}
 .group-members-panel select{max-width:125px;min-height:36px}
 .group-members-panel button{min-height:36px}
+
+/* Group management controls */
+.group-setting{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:12px}.group-setting input{width:auto}.group-rules{display:block;margin:8px 0;padding:10px;border-inline-start:3px solid var(--accent,#7564c9);background:var(--surface,#f2f2f2);border-radius:8px;white-space:pre-wrap;line-height:1.8}.group-members-panel .community-item{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.group-members-panel .community-item b{flex:1;min-width:90px}.group-members-panel select{max-width:120px;padding:7px;border-radius:8px}
