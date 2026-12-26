@@ -125,11 +125,6 @@ article.card .row button{flex:0 0 auto}
 .section-heading,.feed-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:17px 2px 10px}
 .section-heading h3,.feed-toolbar h3{margin:0;font-size:16px}
 .section-heading>span,.feed-toolbar small{font-size:11px;color:var(--muted)}
-.stories-strip{display:flex;gap:13px;overflow-x:auto;padding:8px 2px 16px;scrollbar-width:thin}
-.story-item{flex:0 0 68px;display:flex;flex-direction:column;align-items:center;gap:6px;min-width:0}
-.story-item>span{font-size:10px;color:#c2cbe0;max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.story-ring{width:62px;height:62px;padding:3px;border-radius:50%;background:linear-gradient(145deg,#ff85bd,#8d7bff 52%,#42dfd0);box-shadow:0 4px 16px #8d7bff30}
-.story-avatar{width:100%;height:100%;border-radius:50%;display:grid;place-items:center;background:linear-gradient(145deg,#202a42,#111827);border:3px solid #111827;font-weight:900;color:#d9d4ff;font-size:16px}
 .feed-toolbar{margin-top:8px;padding:14px 15px;border:1px solid #2c3750;border-radius:18px;background:#111827c9}
 .feed-toolbar>div:first-child{display:flex;flex-direction:column}
 .feed-filters{display:flex;gap:5px;flex:0 0 auto}
