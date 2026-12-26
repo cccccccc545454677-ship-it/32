@@ -1,4 +1,4 @@
-name: Build Android APK
+name: Build Android APK # rebuild with corrected launcher manifest
 on:
   workflow_dispatch:
   push:
