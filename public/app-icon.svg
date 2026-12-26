@@ -1,4 +1,4 @@
-<!-- launcher icon foreground: metallic 32; default robot vector removed by build workflow -->
+<!-- launcher icon foreground: metallic silver 32 with gold ring -->
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
 <defs>
  <linearGradient id="silver" x1="0" y1="0" x2="0.15" y2="1"><stop stop-color="#fff"/><stop offset=".35" stop-color="#bfc6d2"/><stop offset=".58" stop-color="#f8fbff"/><stop offset="1" stop-color="#737d8d"/></linearGradient>
