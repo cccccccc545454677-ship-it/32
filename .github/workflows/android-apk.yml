@@ -50,6 +50,20 @@ jobs:
           open("android/app/src/main/res/drawable/ic_launcher_background.xml","w").write('<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle"><solid android:color="#050505"/></shape>')
           open("android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml","w").write('<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/ic_launcher_background"/><foreground android:drawable="@drawable/ic_launcher_foreground"/></adaptive-icon>')
           open("android/app/src/main/res/mipmap-anydpi-v26/ic_launcher_round.xml","w").write('<adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android"><background android:drawable="@drawable/ic_launcher_background"/><foreground android:drawable="@drawable/ic_launcher_foreground"/></adaptive-icon>')
+          # Explicitly point Android at the generated launcher icons (including round icon).
+          manifest="android/app/src/main/AndroidManifest.xml"
+          data=open(manifest,encoding="utf-8").read()
+          import re
+          data,n1=re.subn(r'android:icon="[^"]+"','android:icon="@mipmap/ic_launcher"',data,count=1)
+          if n1==0:
+              data=data.replace('<application','<application android:icon="@mipmap/ic_launcher"',1)
+          data,n2=re.subn(r'android:roundIcon="[^"]+"','android:roundIcon="@mipmap/ic_launcher_round"',data,count=1)
+          if n2==0:
+              data=data.replace('android:icon="@mipmap/ic_launcher"','android:icon="@mipmap/ic_launcher" android:roundIcon="@mipmap/ic_launcher_round"',1)
+          open(manifest,"w",encoding="utf-8").write(data)
+          print("Launcher manifest:", re.search(r'<application[^>]*>',data).group(0))
+          assert os.path.exists("android/app/src/main/res/mipmap-hdpi/ic_launcher.png")
+          assert os.path.exists("android/app/src/main/res/mipmap-anydpi-v26/ic_launcher.xml")
           PY
       - uses: actions/setup-java@v4
         with:
