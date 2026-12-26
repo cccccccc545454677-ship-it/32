@@ -54,7 +54,7 @@ $('authForm').addEventListener('submit',async e=>{
  if(submit){submit.disabled=true;submit.textContent='در حال ورود...'}
  try{
   const u=$('username').value.trim(),p=$('password').value;
-  if(!/^\\d{1,24}$/.test(u)){alert('نام کاربری باید فقط عدد و حداکثر ۲۴ رقم باشد.');return}
+  if(!/^\d{1,24}$/.test(u)){alert('نام کاربری باید فقط عدد و حداکثر ۲۴ رقم باشد.');return}
   if(u==='32'){if(p.length<10||p.length>30||!/[A-Za-z]/.test(p)||!/[0-9]/.test(p)){alert('رمز مدیر باید حداقل ۱۰ نویسه و شامل حروف انگلیسی و عدد باشد.');return}}
   else if(p.length<6||p.length>30){alert('رمز عبور باید حداقل ۶ نویسه باشد.');return}
   const email='u'+u+'@32.invalid';let {data,error}=await supabase.auth.signInWithPassword({email,password:p});
