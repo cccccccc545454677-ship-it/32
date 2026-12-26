@@ -440,3 +440,6 @@ body.light-theme .feed-toolbar{background:#f7f8fcee}
 .story-link-button:active{transform:translateX(-50%) scale(.97)}
 
 .profile-insights{padding:12px;margin:12px 0}.profile-insights h3{margin:0 0 8px}.profile-insights small{font-size:9px;color:#91a0b8}.search-posts-card{margin-top:14px;padding:12px}.search-post-results{display:grid;gap:10px;margin-top:9px}.search-post-results .post-card{margin:0}
+
+
+.chat-tools-card{display:grid;gap:12px;margin:12px 0}.chat-preferences,.bulk-message-row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.chat-preferences label{display:flex;align-items:center;gap:8px}.chat-tools-card input:not([type=checkbox]),.chat-tools-card select,.schedule-label input{min-width:0;max-width:100%;padding:10px;border:1px solid var(--border,#ddd);border-radius:12px;background:var(--card,#fff);color:inherit}.chat-tools-card #autoReplyText{width:100%}.bulk-message-row input{flex:1}.conversation-row{display:flex;align-items:center;gap:4px}.conversation-row>.conversation-item{flex:1;min-width:0}.conversation-row>button:not(.conversation-item){padding:8px;border:0;border-radius:10px;background:var(--surface,#f2f2f2);color:inherit}.schedule-label{display:flex;align-items:center;gap:6px;flex-wrap:wrap}.schedule-label input{width:190px}
